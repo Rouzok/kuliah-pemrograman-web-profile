@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 1</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Rouzok was here -->
+
+    <!-- Header -->
+    <!-- Header -->
+    <header>
+      <div>
+        <h1>StudyFlow</h1>
+        <p>Khalil salto</p>
+      </div>
+
+      <!-- Elemen pemicu hamburger menu (CSS-only) -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+      <label for="menu-toggle" class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav class="nav-menu">
+        <ul>
+          <li>Dashboard</li>
+          <li>Ringkasan</li>
+          <li>Daftar Tugas</li>
+          <li>Tambah Tugas</li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Main -->
+    <main>
+      <section id="dashboard">
+        <span>Semester Ganjil</span>
+        <h2>Kelola aktifitas akademik terstruktur</h2>
+        <p>StudyFlow membantu mahasiswa mengawasi tugas praktikum</p>
+        <div>
+          <a href="">Catat Tugas Baru</a>
+          <a href="">Lihat Semua Tugas</a>
+        </div>
+      </section>
+
+      <!-- Task -->
+      <section id="task-summary">
+        <h2>Status Belajar</h2>
+        <div>
+          <article><h1>Total Tugas</h1></article>
+          <article><h1>Prioritas Tinggi</h1></article>
+          <article><h1>Sedang Berjalan</h1></article>
+          <article><h1>Sudah Selesai</h1></article>
+        </div>
+      </section>
+
+      <!-- Task -->
+      <section id="task">
+        <div>
+          <h2>Daftar Tugas Kuliah</h2>
+          <p>Aktifitas Berjalan</p>
+        </div>
+
+        <div>
+          <article>
+            <h3>Jurnal Pemweb</h3>
+            <p>Implementasi HTML</p>
+          </article>
+          <article>
+            <h3>Basis Data</h3>
+            <p>ERD</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="add-task">
+        <div>
+          <h2>Tambah tugas akademik baru</h2>
+          <p>Catat tugas anda!</p>
+        </div>
+
+        <form action="POST">
+          <div>
+            <label for="nama_tugas">Nama Tugas</label>
+            <input id="nama_tugas" type="text" name="nama_tugas" />
+          </div>
+          <div>
+            <label for="nama_matkul">Nama Mata Kuliah</label>
+            <input id="nama_matkul" type="text" name="nama_matkul" />
+          </div>
+
+          <button type="submit">Simpan Tugas</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>
