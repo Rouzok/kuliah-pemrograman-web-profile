@@ -15,10 +15,7 @@ let url;
 let pool;
 let schema;
 const databaseUrl = process.env.DATABASE_URL;
-const migration = readFileSync(
-  join(__dirname, '../prisma/migrations/20261206202915_init/migration.sql'),
-  'utf8',
-);
+const migration = readFileSync(join(__dirname, '../prisma/migrations/20261206202915_init/migration.sql'), 'utf8');
 
 beforeEach(async () => {
   assert.ok(databaseUrl, 'Set DATABASE_URL in server/.env to run the PostgreSQL tests');
@@ -79,10 +76,22 @@ test('starts empty, creates schedules, and filters by day regardless of case', a
   app = undefined;
   await startApp();
   await get([senin, selasa]);
+  await get([senin], '?limit=1');
+  await get([selasa], '?page=2&limit=1');
+  await get([senin, selasa], '?page=1');
+  await get([], '?page=3&limit=1');
   await get([senin], '/sENiN');
   await get([selasa], '/SELASA');
   await get([], '/Rabu');
   await get([], '/%25');
+});
+
+test('rejects invalid pagination parameters', async () => {
+  const invalidQueries = ['page=0', 'limit=-1', 'page=1.5', 'limit=no', 'limit=', 'page=214748366&limit=10', 'limit=2147483648'];
+  for (const query of invalidQueries) {
+    const response = await fetch(url + '?' + query);
+    assert.equal(response.status, 400, query);
+  }
 });
 
 test('rejects omitted, empty, whitespace-only, and non-string fields', async () => {
@@ -99,11 +108,7 @@ test('rejects omitted, empty, whitespace-only, and non-string fields', async () 
   assert.equal(response.status, 400);
   const body = await response.json();
   assert.equal(body.statusCode, 400);
-  assert.deepEqual(body.message.sort(), [
-    'hari must be a non-blank string',
-    'jam must be a non-blank string',
-    'mataKuliah must be a non-blank string',
-  ]);
+  assert.deepEqual(body.message.sort(), ['hari must be a non-blank string', 'jam must be a non-blank string', 'mataKuliah must be a non-blank string']);
 
   await get([]);
   await get([], '/senin');

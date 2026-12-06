@@ -24,14 +24,14 @@ Lanjutkan proyek `profil.html` milikmu. Kini jadwal kuliahnya tidak lagi disimpa
 - [x] Beri tipe yang tepat dan satu `@unique` agar jadwal tidak bentrok
 - [x] Jalankan `prisma migrate dev`, lalu `prisma generate`
 - [x] Ubah service agar membaca dan menulis lewat Prisma, bukan dari array
-- [ ] Tambahkan `page` dan `limit` pada `GET /api/jadwal`
-- [ ] Buka Prisma Studio, pastikan baris yang kamu simpan benar-benar ada
+- [x] Tambahkan `page` dan `limit` pada `GET /api/jadwal`
+- [x] Buka Prisma Studio, pastikan baris yang kamu simpan benar-benar ada
 
 ---
 
 ## Bukti yang Wajib Dilampirkan
 
-- [ ] **Tangkapan layar Prisma Studio:** Satu tangkapan layar Prisma Studio yang memperlihatkan baris jadwalmu sendiri. Inilah bukti data benar-benar tersimpan, bukan hanya tampil di layar.
+- [x] **Tangkapan layar Prisma Studio:** Satu tangkapan layar Prisma Studio yang memperlihatkan baris jadwalmu sendiri. Inilah bukti data benar-benar tersimpan, bukan hanya tampil di layar.
 - [ ] **Tangkapan layar Swagger:** Tangkapan layar Swagger untuk `GET` dan `POST /api/jadwal`, lengkap dengan kode statusnya — termasuk satu contoh data yang ditolak server.
 
 ---
