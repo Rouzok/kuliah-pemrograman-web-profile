@@ -32,7 +32,7 @@ Lanjutkan proyek `profil.html` milikmu. Kini jadwal kuliahnya tidak lagi disimpa
 ## Bukti yang Wajib Dilampirkan
 
 - [x] **Tangkapan layar Prisma Studio:** Satu tangkapan layar Prisma Studio yang memperlihatkan baris jadwalmu sendiri. Inilah bukti data benar-benar tersimpan, bukan hanya tampil di layar.
-- [ ] **Tangkapan layar Swagger:** Tangkapan layar Swagger untuk `GET` dan `POST /api/jadwal`, lengkap dengan kode statusnya — termasuk satu contoh data yang ditolak server.
+- [x] **Tangkapan layar Swagger:** Tangkapan layar Swagger untuk `GET` dan `POST /api/jadwal`, lengkap dengan kode statusnya — termasuk satu contoh data yang ditolak server.
 
 ---
 

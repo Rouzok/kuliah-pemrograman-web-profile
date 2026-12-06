@@ -1,6 +1,7 @@
 import {
   BadRequestException, Body, Controller, Get, Param, ParseIntPipe, Post, Query,
 } from '@nestjs/common';
+import { ApiBadRequestResponse, ApiCreatedResponse, ApiOkResponse, ApiQuery } from '@nestjs/swagger';
 import { CreateJadwalDto } from './create-jadwal.dto';
 import { PrismaService } from './prisma.service';
 
@@ -13,6 +14,10 @@ export class JadwalController {
   constructor(private readonly prisma: PrismaService) {}
 
   @Get()
+  @ApiQuery({ name: 'page', required: false, schema: { type: 'integer', minimum: 1 } })
+  @ApiQuery({ name: 'limit', required: false, schema: { type: 'integer', minimum: 1 } })
+  @ApiOkResponse({ type: CreateJadwalDto, isArray: true })
+  @ApiBadRequestResponse({ description: 'Invalid page or limit' })
   findAll(
     @Query('page', optionalInt) page?: number,
     @Query('limit', optionalInt) limit?: number,
@@ -31,6 +36,7 @@ export class JadwalController {
   }
 
   @Get(':hari')
+  @ApiOkResponse({ type: CreateJadwalDto, isArray: true })
   findByDay(@Param('hari') hari: string) {
     const day = hari.replace(/[\\%_]/g, '\\$&');
 
@@ -42,6 +48,8 @@ export class JadwalController {
   }
 
   @Post()
+  @ApiCreatedResponse({ type: CreateJadwalDto })
+  @ApiBadRequestResponse({ description: 'A schedule field is missing or blank' })
   create(@Body() entry: CreateJadwalDto) {
     return this.prisma.jadwal.create({ data: entry, select: scheduleFields });
   }
